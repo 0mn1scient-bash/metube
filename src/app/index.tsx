@@ -1,23 +1,21 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { StyleSheet, StatusBar, BackHandler, Platform, View } from 'react-native';
-import { WebView, WebViewMessageEvent } from 'react-native-webview';
-import { Stack } from 'expo-router'; 
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
+import { useEffect, useRef, useState } from 'react';
+import { BackHandler, Platform, StatusBar, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { WebView, WebViewMessageEvent } from 'react-native-webview';
 
-const CLEANTUBE_JS = `
+const METUBE_JS = `
   (function() {
     try {
       // 1. Inject CSS to hide Shorts, the Shorts bottom button, and visual Ads
       const style = document.createElement('style');
-    style.textContent = `
-      /* Hide Shorts */
-      ytm-reel-shelf-renderer,
-      ytm-rich-section-renderer,
-      ytm-pivot-bar-renderer ytm-pivot-bar-item-renderer:nth-child(2) { display: none !important; }
-    `;
-    document.head.appendChild(style);
-
+    style.textContent = \`
+  ytm-reel-shelf-renderer,
+  ytm-rich-section-renderer,
+  ytm-pivot-bar-renderer ytm-pivot-bar-item-renderer:nth-child(2) { display: none !important; }
+\`;
+document.head.appendChild(style);
     // --- 2. MutationObserver for Player UI & Ad Skipping ---
     const handleMutations = () => {
       // Instantly click "Skip Ad" if it exists
@@ -156,17 +154,16 @@ export default function App() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StatusBar hidden={isFullscreen} barStyle="light-content" backgroundColor="#000" />
-      
+      {/* Use Android's perfect native fullscreen support & mobile UserAgent for Google sign-in */}
       <WebView
         ref={webViewRef}
         source={{ uri: 'https://m.youtube.com' }}
-        allowsFullscreenVideo={true} // Use Android's perfect native fullscreen support!
+        allowsFullscreenVideo={true}
         pullToRefreshEnabled={true}
         mediaPlaybackRequiresUserAction={false}
         javaScriptEnabled={true}
         onMessage={onMessage}
-        injectedJavaScript={CLEANTUBE_JS}
-        // This UserAgent string tricks Google into allowing you to Sign In!
+        injectedJavaScript={METUBE_JS}
         userAgent="Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36"
         onNavigationStateChange={(navState) => {
           setCanGoBack(navState.canGoBack);
