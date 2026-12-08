@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+Markdown
+# MeTube (CleanTube)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A lightweight, distraction-free Android YouTube client built with **Expo** and **React Native WebView**. MeTube locks the browser experience to YouTube and injects custom JavaScript at runtime to strip out **YouTube Shorts**, helping you watch intentional long-form videos without falling into short-form doomscrolling loops.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Zero YouTube Shorts:** Injects custom DOM-filtering JavaScript into the WebView to hide Shorts shelves, navigation tabs, and `/shorts/` feeds.
+- **Dedicated YouTube Environment:** Launches directly into mobile YouTube without external browser clutter or distracting tabs.
+- **Lightweight & Native-Feeling:** Built on Expo Router and `react-native-webview` for smooth Android playback and hardware back-button navigation.
+- **No Account Lock-In:** Works directly with standard YouTube web sessions.
 
+## Tech Stack
+
+- **Framework:** Expo (SDK / Expo Router) with TypeScript
+- **Core Engine:** `react-native-webview` with custom injected JavaScript
+- **Build Pipeline:** Expo Application Services (EAS Build) for Android APK generation
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (LTS)
+- Expo CLI / EAS CLI (`npm install -g eas-cli`)
+- Android device or emulator
+
+### Local Development
+
+1. **Clone the repository:**
    ```bash
-   npm install
-   ```
+   git clone [https://github.com/0mn1scient-bash/metube.git](https://github.com/0mn1scient-bash/metube.git)
+   cd metube
+Install dependencies:
 
-2. Start the app
+Bash
+npm install
+Start the Expo development server:
 
-   ```bash
-   npx expo start
-   ```
+Bash
+npx expo start
+Press a to launch on a connected Android emulator/device, or scan the QR code using Expo Go / a development build.
 
-In the output, you'll find options to open the app in a
+Building the Android APK
+To generate an installable Android .apk via EAS Build:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Bash
+eas build --platform android --profile preview
+How It Works
+Instead of relying on third-party APIs that frequently break or hit rate limits, MeTube wraps m.youtube.com inside a controlled WebView container and injects a custom JavaScript payload (injectedJavaScript). The script observes DOM mutations on YouTube's single-page navigation and removes Shorts elements and redirects before they clutter your feed.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Project Structure
+Plaintext
+metube/
+├── assets/          # App icons and splash screen assets
+├── src/
+│   └── app/         # Expo Router screens and WebView container
+├── app.json         # Expo app configuration
+├── eas.json         # EAS Build profiles (APK / production)
+└── package.json     # Dependencies and scripts
+Disclaimer
+This is an independent open-source project built for personal focus and productivity. It is not affiliated with, endorsed by, or connected to YouTube or Google LLC.
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+License
+Licensed under the terms included in the LICENSE file.
