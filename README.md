@@ -4,7 +4,7 @@ Markdown
 A lightweight, distraction-free Android YouTube client built with **Expo** and **React Native WebView**. MeTube locks the browser experience to YouTube and injects custom JavaScript at runtime to strip out **YouTube Shorts**, helping you watch intentional long-form videos without falling into short-form doomscrolling loops.
 
 ## Features
-
+- **No ads:** Zero ads while watching content
 - **Zero YouTube Shorts:** Injects custom DOM-filtering JavaScript into the WebView to hide Shorts shelves, navigation tabs, and `/shorts/` feeds.
 - **Dedicated YouTube Environment:** Launches directly into mobile YouTube without external browser clutter or distracting tabs.
 - **Lightweight & Native-Feeling:** Built on Expo Router and `react-native-webview` for smooth Android playback and hardware back-button navigation.
